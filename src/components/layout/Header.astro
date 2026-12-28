@@ -35,19 +35,13 @@ const alternateHref = switchLocalePath(currentPath, alternateLocale);
 <header class="header">
   <div class="container header-inner">
     <a href={pathFor('home', locale)} class="logo">
-      {
-        settings.logoUrl ? (
-          <img
-            class="logo-image"
-            src={settings.logoUrl}
-            alt={settings.bandName}
-            width={140}
-            height={40}
-          />
-        ) : (
-          <span class="logo-text">{settings.bandName}</span>
-        )
-      }
+      <img
+        class="logo-image"
+        src="/logo-trial.gif"
+        alt={settings.bandName}
+        width={2909}
+        height={185}
+      />
     </a>
 
     <nav class="nav" aria-label="Main navigation">
@@ -150,7 +144,10 @@ const alternateHref = switchLocalePath(currentPath, alternateLocale);
   .logo-image {
     display: block;
     height: 2rem;
-    width: auto;
+    width: calc(2rem * 2909 / 185);
+    max-width: min(32rem, calc(100vw - 8.5rem));
+    object-fit: cover;
+    object-position: center 50.8%;
   }
 
   .logo-text {
@@ -252,6 +249,12 @@ const alternateHref = switchLocalePath(currentPath, alternateLocale);
     .logo {
       font-size: 1.15rem;
       gap: 0.5rem;
+    }
+
+    .logo-image {
+      height: 1.5rem;
+      width: calc(1.5rem * 2909 / 185);
+      max-width: calc(100vw - 8.5rem);
     }
 
     .header-socials {
